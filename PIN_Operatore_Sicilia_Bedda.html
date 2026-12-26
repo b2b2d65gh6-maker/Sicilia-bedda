@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Italiano — Sicilia Bedda | Sapori & Tradizioni in Germania</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        ivory: '#FAF6F0',
+                        paper: '#FFFDF9',
+                        espresso: '#1C1917',
+                        gold: '#C89D3C',
+                        emeraldSicily: '#15803D',
+                        crimsonSicily: '#B91C1C'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #161519;
+            color: #1C1917;
+            overflow-x: hidden;
+        }
+        /* Scena di sfondo fissa: Mare, Etna e Cibo siciliano */
+        .sicily-bg-scene {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .sicily-bg-scene::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 18%, rgba(22, 21, 25, 0.28), rgba(22, 21, 25, 0.72) 78%),
+                linear-gradient(180deg, rgba(22, 21, 25, 0.42) 0%, rgba(22, 21, 25, 0.56) 55%, rgba(22, 21, 25, 0.78) 100%);
+        }
+        .tricolore-strip {
+            background: linear-gradient(90deg, #15803D 0%, #15803D 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #B91C1C 66.66%, #B91C1C 100%);
+        }
+        .editorial-card {
+            background: rgba(255, 250, 240, 0.94);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(200, 157, 60, 0.24);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+        }
+        .editorial-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 38px -18px rgba(0, 0, 0, 0.55);
+            border-color: rgba(200, 157, 60, 0.65);
+        }
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(28, 25, 23, 0.28); border-radius: 999px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-stone-900">
+    <!-- Sfondo fisso Mare, Etna e Cibo -->
+    <div class="sicily-bg-scene" aria-hidden="true">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+            <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1E3A5F"/>
+                    <stop offset="48%" stop-color="#D97706"/>
+                    <stop offset="82%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#FEF3C7"/>
+                </linearGradient>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0F766E"/>
+                    <stop offset="55%" stop-color="#155E75"/>
+                    <stop offset="100%" stop-color="#082F49"/>
+                </linearGradient>
+                <linearGradient id="etnaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#3F2E3E"/>
+                    <stop offset="55%" stop-color="#33272A"/>
+                    <stop offset="100%" stop-color="#1C1917"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Cielo al tramonto -->
+            <rect width="1600" height="620" fill="url(#skyGrad)"/>
+            <circle cx="1180" cy="230" r="115" fill="#FDE68A" opacity="0.45"/>
+
+            <!-- Pennacchio di fumo dell'Etna -->
+            <g fill="#FFF8EB" opacity="0.26">
+                <circle cx="520" cy="235" r="34"/>
+                <circle cx="565" cy="205" r="46"/>
+                <circle cx="622" cy="180" r="56"/>
+                <circle cx="690" cy="168" r="44"/>
+            </g>
+
+            <!-- Profilo dell'Etna -->
+            <path d="M 90 610 L 340 430 L 465 310 L 515 268 L 560 302 L 690 420 L 960 610 Z" fill="url(#etnaGrad)"/>
+            <!-- Neve in cima -->
+            <path d="M 465 310 L 515 268 L 560 302 L 538 334 L 510 318 L 486 340 Z" fill="#F8FAFC" opacity="0.72"/>
+
+            <!-- Costa e Mare Mediterraneo -->
+            <rect y="585" width="1600" height="415" fill="url(#seaGrad)"/>
+            <path d="M 0 595 Q 380 570 780 600 T 1600 588 L 1600 660 L 0 660 Z" fill="#2DD4BF" opacity="0.22"/>
+            <!-- Onde stilizzate -->
+            <g stroke="#BAE6FD" stroke-width="3" fill="none" opacity="0.32" stroke-linecap="round">
+                <path d="M 120 710 Q 220 695 320 710 T 520 710"/>
+                <path d="M 880 760 Q 1010 742 1140 760 T 1400 760"/>
+                <path d="M 420 845 Q 560 830 700 845 T 980 845"/>
+            </g>
+
+            <!-- Silhouette cibo siciliano (limone, oliva, cannolo, spiga) -->
+            <g transform="translate(180, 770) rotate(-14)" opacity="0.28">
+                <ellipse cx="0" cy="0" rx="52" ry="34" fill="#FACC15"/>
+                <path d="M 12 -24 C 35 -56, 72 -50, 62 -16 Z" fill="#22C55E"/>
+            </g>
+            <g transform="translate(1360, 720) rotate(12)" opacity="0.28">
+                <rect x="-58" y="-18" width="116" height="36" rx="18" fill="#FDE68A"/>
+                <rect x="-58" y="-18" width="16" height="36" rx="6" fill="#F59E0B"/>
+                <rect x="42" y="-18" width="16" height="36" rx="6" fill="#F59E0B"/>
+            </g>
+            <g transform="translate(1220, 865)" opacity="0.25">
+                <ellipse cx="0" cy="0" rx="28" ry="18" fill="#4D7C0F"/>
+                <circle cx="62" cy="-8" r="18" fill="#DC2626"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Top Tricolore Accent -->
+    <div class="h-1.5 w-full tricolore-strip"></div>
+
+    <!-- 1. Top Utility Bar -->
+    <div class="bg-[#1C1917] text-stone-200 text-xs border-b border-amber-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
+                    <span>🚚</span> Consegne: Oelde, Osnabrück, Bünde, Lippstadt, Münster, Köln e tutta la Germania
+                </span>
+                <span class="hidden md:inline text-stone-500">•</span>
+                <span class="hidden md:inline text-stone-300">Servizio H24 / su prenotazione</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/393921100557" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-emerald-400 hover:text-emerald-300 transition-colors">
+                    <span>💬</span> WhatsApp: +39 392 110 0557
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Main Header -->
+    <header class="sticky top-0 z-40 bg-[#231914]/90 backdrop-blur-md border-b border-amber-500/25 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+            <!-- Brand & Custom SVG Emblem -->
+            <div class="flex items-center justify-between w-full lg:w-auto gap-3">
+                <a href="#top" onclick="resetFilters()" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-full p-[2px] tricolore-strip shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-full bg-[#1C1917] flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-8 h-8" aria-label="Logo Sicilia Bedda">
+                                <circle cx="50" cy="50" r="44" fill="none" stroke="#C89D3C" stroke-width="2.5" stroke-dasharray="5 4" opacity="0.7"/>
+                                <ellipse cx="48" cy="56" rx="24" ry="18" transform="rotate(-24 48 56)" fill="#FACC15"/>
+                                <path d="M25 65 C21 67, 20 71, 24 72" stroke="#EAB308" stroke-width="3" stroke-linecap="round" fill="none"/>
+                                <path d="M54 39 C65 24, 80 27, 77 43 C66 46, 58 43, 54 39Z" fill="#16A34A"/>
+                                <path d="M54 42 C53 35, 55 30, 58 27" stroke="#78350F" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-lg sm:text-xl font-bold tracking-tight text-[#FFF8EB] leading-none">
+                            Market Italiano <span class="text-amber-400 italic">Sicilia Bedda</span>
+                        </div>
+                        <div class="text-[11px] font-semibold tracking-wider uppercase text-stone-300 mt-1">
+                            Sapori &amp; Tradizioni • Germania
+                        </div>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button onclick="toggleMobileSidebar()" class="px-3 py-2 rounded-lg border border-amber-500/30 bg-[#FFF8EB] text-stone-900 text-xs font-bold">
+                        ☰ Menu
+                    </button>
+                    <button onclick="openCart()" class="relative px-3.5 py-2 rounded-lg bg-amber-500 text-stone-950 text-xs font-extrabold flex items-center gap-1.5">
+                        <span>🛒</span>
+                        <span id="cart-count-mobile">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Search Bar -->
+            <div class="w-full lg:flex-1 lg:max-w-xl order-3 lg:order-2">
+                <div class="relative flex items-center">
+                    <span class="absolute left-3.5 text-stone-400 text-sm pointer-events-none">🔎</span>
+                    <input
+                        id="search-input"
+                        type="search"
+                        oninput="handleSearchInput()"
+                        placeholder="Cerca formaggi DOP, salsiccia, cannoli, olio EVO, arancini..."
+                        class="w-full pl-10 pr-20 py-2.5 rounded-xl bg-[#FAF6F0] border border-stone-300 focus:border-amber-600 focus:bg-white focus:outline-none text-sm text-stone-900 placeholder-stone-400 transition-colors"
+                    >
+                    <button
+                        id="clear-search-btn"
+                        onclick="clearSearch()"
+                        class="hidden absolute right-2.5 px-2 py-1 rounded-md text-[11px] font-bold text-stone-600 hover:bg-stone-200"
+                    >
+                        Pulisci
+                    </button>
+                </div>
+            </div>
+
+            <!-- Zone Badge + Cart Button (Desktop) -->
+            <div class="hidden lg:flex items-center gap-3 order-3 shrink-0">
+                <a href="#zone-consegna" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-300/70 text-stone-800 text-xs font-bold hover:bg-amber-100 transition-colors">
+                    📍 <span id="header-zone-label">Oelde &amp; DE</span>
+                </a>
+                <button onclick="openCart()" class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-white text-sm font-bold shadow-sm transition-colors">
+                    <span>🛒 Carrello</span>
+                    <span id="header-cart-total" class="text-amber-300 font-extrabold">0,00 €</span>
+                    <span id="header-cart-count" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-emeraldSicily text-white text-xs font-extrabold flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout: Sticky Left Sidebar + Editorial Content -->
+    <div id="top" class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-7 flex-1 grid grid-cols-1 lg:grid-cols-[270px_1fr] gap-7 items-start">
+        <!-- 3. Sticky Left Sidebar Menu -->
+        <aside id="sidebar-panel" class="hidden lg:block lg:sticky lg:top-24 space-y-5">
+            <div class="editorial-card rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-stone-200 pb-2.5">
+                    <h2 class="font-serif text-base font-bold text-[#1C1917]">Menu Categorie</h2>
+                    <button onclick="toggleMobileSidebar()" class="lg:hidden text-xs font-bold text-stone-500">✕</button>
+                </div>
+                <nav id="category-nav" class="flex flex-col gap-1" aria-label="Categorie prodotti"></nav>
+            </div>
+
+            <!-- Box Degustazione Promo Card -->
+            <div class="rounded-2xl p-5 bg-[#1C1917] text-white border border-amber-500/40 shadow-md space-y-3 relative overflow-hidden">
+                <div class="absolute -right-5 -top-5 w-24 h-24 rounded-full bg-amber-400/15 blur-xl pointer-events-none"></div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+                    Offerta Speciale
+                </span>
+                <h3 class="font-serif text-lg font-bold leading-snug">
+                    Box Degustazione <span class="text-amber-300 italic">Sicilia Bedda</span>
+                </h3>
+                <p class="text-xs text-stone-300 leading-relaxed">
+                    Pecorino DOP, Salsiccia al finocchietto, Olio Nocellara, Busiate e Crema di Pistacchio in un unico ordine.
+                </p>
+                <div class="flex items-center justify-between pt-1">
+                    <span class="text-base font-extrabold text-amber-300">39,90 €</span>
+                    <button onclick="addTastingBox()" class="px-3.5 py-2 rounded-lg bg-emeraldSicily hover:bg-emerald-600 text-white text-xs font-extrabold transition-colors">
+                        + Aggiungi Box
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="editorial-card rounded-2xl p-4 space-y-2 text-xs">
+                <div class="font-bold uppercase tracking-wider text-stone-500 text-[10px]">Informazioni</div>
+                <a href="#zone-consegna" class="block py-1.5 text-stone-700 hover:text-crimsonSicily font-semibold">🗺️ Zone di Consegna</a>
+                <a href="#come-funziona" class="block py-1.5 text-stone-700 hover:text-crimsonSicily font-semibold">⚡ Come funziona l'ordine</a>
+                <a href="https://wa.me/393921100557" target="_blank" rel="noopener noreferrer" class="block py-1.5 text-emeraldSicily hover:underline font-bold">💬 Assistenza diretta WhatsApp</a>
+            </div>
+        </aside>
+
+        <!-- Right Editorial Content -->
+        <main class="space-y-9 min-w-0">
+            <!-- 4. Editorial Hero Banner -->
+            <section class="rounded-3xl bg-[#FFFDF9]/95 border border-amber-500/25 shadow-lg overflow-hidden">
+                <div class="grid grid-cols-1 xl:grid-cols-[1.25fr_0.75fr]">
+                    <div class="p-6 sm:p-9 space-y-5 flex flex-col justify-center">
+                        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-amber-50 border border-amber-300/80 text-amber-900 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emeraldSicily"></span>
+                            La Sicilia nel cuore... anche in Germania
+                        </div>
+                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1C1917] leading-[1.12]">
+                            Autentiche eccellenze siciliane, <span class="text-crimsonSicily italic">direttamente a casa tua.</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
+                            Formaggi DOP, salumi e carni tipiche, dolci artigianali, olio extravergine e ceramiche. Ordina in pochi clic e ricevi la conferma immediata su <strong>WhatsApp</strong>.
+                        </p>
+
+                        <!-- Dual CTAs -->
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#catalogo" class="px-5 py-3 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-white text-sm font-bold transition-colors">
+                                Esplora il catalogo
+                            </a>
+                            <button onclick="addTastingBox(); openCart();" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#1C1917] text-sm font-extrabold transition-colors">
+                                Ordina Box Degustazione
+                            </button>
+                        </div>
+
+                        <!-- Trust Badges -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-stone-200/80 text-xs">
+                            <div class="flex items-center gap-2 text-stone-700 font-semibold">
+                                <span class="text-base">❄️</span> Spedizione refrigerata
+                            </div>
+                            <div class="flex items-center gap-2 text-stone-700 font-semibold">
+                                <span class="text-base">🏅</span> Prodotti selezionati
+                            </div>
+                            <div class="flex items-center gap-2 text-stone-700 font-semibold">
+                                <span class="text-base">📲</span> Ordine diretto WhatsApp
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Highlights Panel -->
+                    <div class="bg-[#1C1917] text-white p-6 sm:p-8 flex flex-col justify-between gap-4 border-t xl:border-t-0 xl:border-l border-stone-800">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-widest text-amber-400">In evidenza oggi</div>
+                            <h2 class="font-serif text-xl font-bold mt-1">I più richiesti in Germania</h2>
+                        </div>
+                        <div class="space-y-2.5">
+                            <button onclick="openProductModal(101)" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🧀</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Pecorino Siciliano DOP</div>
+                                        <div class="text-[11px] text-stone-400">Stagionatura autentica</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold text-amber-300">da 8,90 €</span>
+                            </button>
+                            <button onclick="openProductModal(201)" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🥩</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Salsiccia al Finocchietto</div>
+                                        <div class="text-[11px] text-stone-400">Ricetta tradizionale</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold text-amber-300">da 9,90 €</span>
+                            </button>
+                            <button onclick="openProductModal(401)" class="w-full text-left p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-between transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">🥐</span>
+                                    <div>
+                                        <div class="text-xs font-bold text-white">Cannoli Siciliani Kit</div>
+                                        <div class="text-[11px] text-stone-400">Ricotta &amp; pistacchio</div>
+                                    </div>
+                                </div>
+                                <span class="text-xs font-extrabold text-amber-300">da 11,90 €</span>
+                            </button>
+                        </div>
+                        <div class="text-[11px] text-stone-400 flex items-center justify-between pt-2 border-t border-white/10">
+                            <span>Consegna gratis da 25,00 €</span>
+                            <span class="text-emerald-400 font-bold">Disponibile</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Product Catalog Grid -->
+            <section id="catalogo" class="space-y-4">
+                <div class="flex flex-wrap items-end justify-between gap-3 border-b border-amber-400/30 pb-3">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-widest text-amber-300">Dispensa &amp; Bottega</p>
+                        <h2 id="catalog-heading" class="font-serif text-2xl sm:text-3xl font-bold text-[#FFF8EB]">Tutti i prodotti</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <select id="sort-select" onchange="renderProducts()" class="px-3 py-2 rounded-lg bg-[#FFF8EB] border border-amber-500/30 text-xs font-semibold text-stone-800 focus:border-amber-500 focus:outline-none">
+                            <option value="featured">Ordina: In evidenza</option>
+                            <option value="price-asc">Prezzo: crescente</option>
+                            <option value="price-desc">Prezzo: decrescente</option>
+                            <option value="name-asc">Nome: A–Z</option>
+                        </select>
+                        <span id="catalog-count" class="text-xs font-bold text-amber-200 bg-[#1C1917]/90 px-3 py-2 rounded-lg border border-amber-500/30">0 prodotti</span>
+                    </div>
+                </div>
+
+                <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- 6. Dedicated 'Zone di Consegna' Section -->
+            <section id="zone-consegna" class="rounded-3xl bg-[#FFFDF9]/95 border border-amber-500/25 shadow-lg p-6 sm:p-8 space-y-5">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-emeraldSicily">Copertura Territoriale</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1C1917]">Zone di Consegna</h2>
+                    </div>
+                    <p class="text-xs text-stone-600">Seleziona la tua città per precompilare l'indirizzo nel carrello.</p>
+                </div>
+
+                <div id="zones-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+            </section>
+
+            <!-- 'Come funziona' 3-step Strip -->
+            <section id="come-funziona" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="editorial-card rounded-2xl p-5 space-y-1.5">
+                    <div class="text-xs font-extrabold text-amber-700 uppercase tracking-wider">Passo 01</div>
+                    <h3 class="font-serif text-lg font-bold text-[#1C1917]">Scegli i sapori</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Filtra per categoria, seleziona il formato o il peso desiderato e aggiungi al carrello.</p>
+                </div>
+                <div class="editorial-card rounded-2xl p-5 space-y-1.5">
+                    <div class="text-xs font-extrabold text-emeraldSicily uppercase tracking-wider">Passo 02</div>
+                    <h3 class="font-serif text-lg font-bold text-[#1C1917]">Invia su WhatsApp</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Inserisci città, indirizzo e note: l'ordine parte in 1 clic verso +39 392 110 0557.</p>
+                </div>
+                <div class="editorial-card rounded-2xl p-5 space-y-1.5">
+                    <div class="text-xs font-extrabold text-crimsonSicily uppercase tracking-wider">Passo 03</div>
+                    <h3 class="font-serif text-lg font-bold text-[#1C1917]">Consegna &amp; Gusto</h3>
+                    <p class="text-xs text-stone-600 leading-relaxed">Prepariamo il pacco con cura a Oelde e consegniamo nelle zone partner o in tutta la Germania.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#1C1917] text-stone-300 border-t border-stone-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
+            <div class="space-y-1">
+                <div class="font-serif text-base font-bold text-white">Market Italiano — Sicilia Bedda</div>
+                <div class="text-stone-400">Oelde • Osnabrück • Bünde • Lippstadt • Münster • Köln • Tutta la Germania</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="https://wa.me/393921100557" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-emeraldSicily hover:bg-emerald-600 text-white font-bold transition-colors">
+                    💬 +39 392 110 0557
+                </a>
+                <button onclick="requestOperatorAccess()" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-amber-300 font-bold border border-white/10 transition-colors">
+                    📦 Pannello Picking / Operatore
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div onclick="closeProductModal()" class="fixed inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-lg rounded-3xl bg-[#FFFDF9] border border-stone-200 shadow-2xl overflow-hidden">
+            <div class="p-6 space-y-4">
+                <div class="flex items-start justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div id="modal-emoji" class="w-16 h-16 rounded-2xl bg-[#FAF6F0] border border-stone-200 flex items-center justify-center text-4xl overflow-hidden shrink-0">🧀</div>
+                        <div>
+                            <span id="modal-category" class="text-[11px] font-bold uppercase tracking-wider text-emeraldSicily">Formaggi</span>
+                            <h3 id="modal-name" class="font-serif text-2xl font-bold text-[#1C1917]">Nome Prodotto</h3>
+                        </div>
+                    </div>
+                    <button onclick="closeProductModal()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold">✕</button>
+                </div>
+
+                <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed"></p>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-stone-500">Seleziona formato / peso</label>
+                    <div id="modal-formats" class="grid grid-cols-2 gap-2"></div>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-stone-200">
+                    <div>
+                        <div class="text-[11px] text-stone-500">Prezzo selezionato</div>
+                        <div id="modal-price" class="text-2xl font-extrabold text-[#1C1917]">0,00 €</div>
+                    </div>
+                    <button id="modal-add-btn" class="px-6 py-3 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-amber-300 font-extrabold text-sm transition-colors">
+                        + Aggiungi al carrello
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Slide-Over Shopping Cart Drawer -->
+    <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end">
+        <div onclick="closeCart()" class="fixed inset-0 bg-stone-950/55 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-md bg-[#FFFDF9] border-l border-stone-200 h-full flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-[#1C1917]">Il tuo carrello</h3>
+                    <p class="text-xs text-stone-500">Invio diretto su WhatsApp</p>
+                </div>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold">✕</button>
+            </div>
+
+            <!-- Free Delivery Progress -->
+            <div class="px-5 py-3.5 bg-[#FAF6F0] border-b border-stone-200 space-y-1.5">
+                <div class="flex justify-between text-xs font-semibold">
+                    <span id="delivery-progress-text" class="text-stone-700">Consegna gratuita da 25,00 €</span>
+                    <span id="delivery-progress-pct" class="text-emeraldSicily font-extrabold">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-stone-200 overflow-hidden">
+                    <div id="delivery-progress-bar" class="h-full bg-emeraldSicily transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Cart Items -->
+            <div id="cart-items-list" class="flex-1 overflow-y-auto custom-scroll p-5 space-y-3"></div>
+
+            <!-- Checkout Form & Totals -->
+            <div class="p-5 border-t border-stone-200 bg-[#FAF6F0] space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Città / Zona</label>
+                        <input id="cart-city" type="text" oninput="saveCheckoutPrefs()" placeholder="Oelde, Osnabrück..." class="w-full px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs font-semibold text-stone-900 focus:border-amber-600 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">Pagamento</label>
+                        <select id="cart-payment" onchange="saveCheckoutPrefs()" class="w-full px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs font-semibold text-stone-900 focus:border-amber-600 focus:outline-none">
+                            <option value="Contanti alla consegna">Contanti alla consegna</option>
+                            <option value="Bonifico / PayPal">Bonifico / PayPal</option>
+                            <option value="Carta / Accordo WhatsApp">Carta / Accordo WhatsApp</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-stone-600 mb-1">Indirizzo &amp; Note</label>
+                    <input id="cart-notes" type="text" oninput="saveCheckoutPrefs()" placeholder="Via, civico, citofono o orario..." class="w-full px-3 py-2 rounded-lg bg-white border border-stone-300 text-xs text-stone-900 focus:border-amber-600 focus:outline-none">
+                </div>
+
+                <div class="space-y-1 text-xs pt-1">
+                    <div class="flex justify-between text-stone-600">
+                        <span>Subtotale</span>
+                        <span id="cart-subtotal" class="font-bold text-stone-900">0,00 €</span>
+                    </div>
+                    <div class="flex justify-between text-stone-600">
+                        <span>Consegna</span>
+                        <span id="cart-shipping" class="font-bold text-stone-900">2,90 €</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-[#1C1917] pt-1.5 border-t border-stone-200">
+                        <span>Totale</span>
+                        <span id="cart-total" class="text-emeraldSicily">0,00 €</span>
+                    </div>
+                </div>
+
+                <button id="btn-send-whatsapp" onclick="dispatchWhatsAppOrder()" class="w-full py-3.5 rounded-xl bg-emeraldSicily hover:bg-emerald-700 disabled:bg-stone-300 disabled:text-stone-500 text-white font-extrabold text-sm transition-colors shadow-sm">
+                    💬 Invia ordine su WhatsApp (+39 392 110 0557)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. Compact Operator / Picking Modal -->
+    <div id="operator-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div onclick="closeOperatorModal()" class="fixed inset-0 bg-stone-950/65 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-xl rounded-3xl bg-[#FFFDF9] border border-stone-200 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+            <div class="p-5 border-b border-stone-200 flex items-center justify-between bg-[#1C1917] text-white">
+                <div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Backoffice</span>
+                    <h3 class="font-serif text-xl font-bold">Pannello Picking &amp; Ordini</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="lockOperator()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-amber-200 text-xs font-bold">Blocca</button>
+                    <button onclick="closeOperatorModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold">✕</button>
+                </div>
+            </div>
+            <div id="operator-orders-list" class="p-5 overflow-y-auto custom-scroll space-y-3 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- Modal PIN Operatore -->
+    <div id="operator-pin-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div onclick="closeOperatorPinModal()" class="fixed inset-0 bg-stone-950/65 backdrop-blur-xs"></div>
+        <div class="relative z-10 w-full max-w-sm rounded-3xl bg-[#FFFDF9] border border-stone-200 shadow-2xl p-6 space-y-4">
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-amber-700">Accesso riservato</span>
+                <h3 class="font-serif text-xl font-bold text-[#1C1917]">PIN Operatore</h3>
+                <p class="text-xs text-stone-500 mt-1">Inserisci il PIN per aprire il pannello picking (predefinito: 2424).</p>
+            </div>
+            <input id="operator-pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" onkeydown="if(event.key==='Enter') verifyOperatorPin()" class="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-stone-300 text-center text-lg font-extrabold tracking-widest text-stone-900 focus:border-amber-600 focus:outline-none">
+            <p id="operator-pin-error" class="hidden text-xs font-bold text-crimsonSicily">PIN non corretto.</p>
+            <div class="flex items-center justify-end gap-2">
+                <button onclick="closeOperatorPinModal()" class="px-4 py-2.5 rounded-xl border border-stone-300 text-xs font-bold text-stone-700 hover:bg-stone-100">Annulla</button>
+                <button onclick="verifyOperatorPin()" class="px-5 py-2.5 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-amber-300 text-xs font-extrabold">Sblocca</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1C1917] text-amber-300 border border-amber-500/40 text-xs font-bold shadow-xl"></div>
+
+    <script>
+        const WHATSAPP_PHONE = '393921100557';
+        const OPERATOR_PIN = '2424';
+        const FREE_SHIPPING_MIN = 25.00;
+        const SHIPPING_FEE = 2.90;
+        const STORAGE_KEY = 'sicilia_bedda_store_v1';
+        let operatorUnlocked = false;
+            { id: 'Tutti', label: 'Tutti i prodotti', icon: '🧺' },
+            { id: 'Formaggi', label: 'Formaggi', icon: '🧀' },
+            { id: 'Carne & Salumi', label: 'Carne & Salumi', icon: '🥩' },
+            { id: 'Specialità Siciliane', label: 'Specialità Siciliane', icon: '🍙' },
+            { id: 'Dolci Tradizionali', label: 'Dolci Tradizionali', icon: '🥐' },
+            { id: 'Olio & Conserve', label: 'Olio & Conserve', icon: '🫒' },
+            { id: 'Pasta & Farine', label: 'Pasta & Farine', icon: '🍝' },
+            { id: 'Bevande', label: 'Bevande', icon: '🍋' },
+            { id: 'Artigianato', label: 'Artigianato', icon: '🏺' }
+        ];
+
+        const ZONES = [
+            { name: 'Oelde', tag: 'Sede & Consegna Rapida' },
+            { name: 'Osnabrück', tag: 'Giro Programmato' },
+            { name: 'Bünde', tag: 'Giro Programmato' },
+            { name: 'Lippstadt', tag: 'Giro Programmato' },
+            { name: 'Münster', tag: 'Consegna Zona' },
+            { name: 'Köln', tag: 'Consegna Zona' },
+            { name: 'Tutta la Germania', tag: 'Spedizione / Pacco' }
+        ];
+
+        const PRODUCTS = [
+            {
+                id: 101, name: 'Pecorino Siciliano DOP', category: 'Formaggi', emoji: '🧀', badge: 'DOP',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pecorino_siciliano_DOP_9.jpg?width=600',
+                desc: 'Formaggio a pasta dura a latte ovino crudo, sapore intenso e leggermente piccante.',
+                formats: [
+                    { label: '300 g', price: 8.90 },
+                    { label: '600 g', price: 16.90 }
+                ]
+            },
+            {
+                id: 102, name: 'Caciocavallo Ragusano DOP', category: 'Formaggi', emoji: '🧀', badge: 'DOP',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ragusano_Cheese.jpg?width=600',
+                desc: 'Pasta filata tradizionale siciliana, perfetto sia fresco a fette che alla griglia.',
+                formats: [
+                    { label: '300 g', price: 9.50 },
+                    { label: '500 g', price: 15.20 }
+                ]
+            },
+            {
+                id: 103, name: 'Provola dei Nebrodi', category: 'Formaggi', emoji: '🧀', badge: 'Fresco',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pecorino_siciliano_DOP_3.jpg?width=600',
+                desc: 'Formaggio semiduro dei monti Nebrodi, cremoso e profumato.',
+                formats: [
+                    { label: '400 g', price: 11.90 },
+                    { label: '800 g', price: 22.50 }
+                ]
+            },
+            {
+                id: 201, name: 'Salsiccia Siciliana al Finocchietto', category: 'Carne & Salumi', emoji: '🥩', badge: 'Best Seller',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salsiccia.jpg?width=600',
+                desc: 'Insaccato artigianale insaporito con semi di finocchietto selvatico e pepe.',
+                formats: [
+                    { label: '500 g', price: 9.90 },
+                    { label: '1 kg', price: 18.90 }
+                ]
+            },
+            {
+                id: 202, name: 'Salame dei Nebrodi', category: 'Carne & Salumi', emoji: '🥩', badge: 'Fresco',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salsiccia2.jpg?width=600',
+                desc: 'Stagionatura lenta e macinatura rustica secondo la tradizione dell’entroterra.',
+                formats: [
+                    { label: '350 g', price: 12.50 },
+                    { label: '700 g', price: 23.90 }
+                ]
+            },
+            {
+                id: 203, name: 'Involtini alla Messinese', category: 'Carne & Salumi', emoji: '🍖', badge: 'Best Seller',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Salsiccia.jpg?width=600',
+                desc: 'Fettine di carne farcite con pangrattato condito, formaggio ed erbe aromatiche.',
+                formats: [
+                    { label: '6 pz', price: 13.90 },
+                    { label: '12 pz', price: 26.50 }
+                ]
+            },
+            {
+                id: 301, name: 'Arancini al Ragù Siciliani', category: 'Specialità Siciliane', emoji: '🍙', badge: 'Best Seller',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Arancini_002.jpg?width=600',
+                desc: 'Riso dorato con ripieno ricco di ragù, piselli e cuore filante, pronti da scaldare.',
+                formats: [
+                    { label: '4 pz', price: 12.00 },
+                    { label: '8 pz', price: 22.90 }
+                ]
+            },
+            {
+                id: 302, name: 'Caponata Siciliana Artigianale', category: 'Specialità Siciliane', emoji: '🍆', badge: 'Fresco',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ingredienti_delle_busiate_con_pesto_alla_trapanese_-_Wiki_Loves_Sicilia_2025.jpg?width=600',
+                desc: 'Melanzane, sedano, olive e capperi in agrodolce equilibrato.',
+                formats: [
+                    { label: '280 g', price: 5.90 },
+                    { label: '550 g', price: 10.50 }
+                ]
+            },
+            {
+                id: 401, name: 'Cannoli Siciliani Kit', category: 'Dolci Tradizionali', emoji: '🥐', badge: 'Best Seller',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cannoli_siciliani.jpg?width=600',
+                desc: 'Scorze croccanti, ricotta dolce setacciata e granella di pistacchio da comporre.',
+                formats: [
+                    { label: '4 pz', price: 11.90 },
+                    { label: '8 pz', price: 22.40 }
+                ]
+            },
+            {
+                id: 402, name: 'Crema di Pistacchio di Bronte', category: 'Dolci Tradizionali', emoji: '🟢', badge: 'DOP',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cannoli_siciliani_(7472226896).jpg?width=600',
+                desc: 'Crema spalmabile vellutata con pistacchio verde di Bronte DOP.',
+                formats: [
+                    { label: '200 g', price: 8.50 },
+                    { label: '400 g', price: 15.90 }
+                ]
+            },
+            {
+                id: 501, name: 'Olio EVO Nocellara del Belice', category: 'Olio & Conserve', emoji: '🫒', badge: 'DOP',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Olio_extravergine_di_oliva.jpg?width=600',
+                desc: 'Estratto a freddo da olive siciliane, fruttato medio con note erbacee.',
+                formats: [
+                    { label: '500 ml', price: 14.90 },
+                    { label: '1 L', price: 27.50 }
+                ]
+            },
+            {
+                id: 502, name: 'Pesto alla Trapanese', category: 'Olio & Conserve', emoji: '🍅', badge: 'Fresco',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ingredienti_delle_busiate_con_pesto_alla_trapanese_-_Wiki_Loves_Sicilia_2025.jpg?width=600',
+                desc: 'Pomodoro, mandorle, basilico e aglio per un primo piatto espresso.',
+                formats: [
+                    { label: '190 g', price: 4.90 },
+                    { label: '380 g', price: 8.90 }
+                ]
+            },
+            {
+                id: 601, name: 'Pasta Busiate di Grano Duro', category: 'Pasta & Farine', emoji: '🍝', badge: 'Fresco',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Busiate.jpg?width=600',
+                desc: 'Trafilatura al bronzo ed essiccazione lenta, ideale per sughi densi.',
+                formats: [
+                    { label: '500 g', price: 3.40 },
+                    { label: '1 kg', price: 6.20 }
+                ]
+            },
+            {
+                id: 701, name: 'Limonata dell’Etna', category: 'Bevande', emoji: '🍋', badge: 'Fresco',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Olive_oil.jpg?width=600',
+                desc: 'Bibita dissetante con agrumi siciliani, ottima ben fredda.',
+                formats: [
+                    { label: '4 × 275 ml', price: 6.80 },
+                    { label: '12 × 275 ml', price: 18.90 }
+                ]
+            },
+            {
+                id: 801, name: 'Testa di Moro Ceramica', category: 'Artigianato', emoji: '🏺', badge: 'Best Seller',
+                image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Testa_di_moro,_opera_di_Agatino_Caruso_a_Caltagirone.jpg?width=600',
+                desc: 'Pezzo decorativo dipinto a mano ispirato alla tradizione ceramica siciliana.',
+                formats: [
+                    { label: 'Mini 14 cm', price: 24.00 },
+                    { label: 'Media 24 cm', price: 49.00 }
+                ]
+            }
+        ];
+
+        const TASTING_BOX = {
+            key: 'box-degustazione',
+            productId: 999,
+            name: 'Box Degustazione Sicilia Bedda',
+            format: 'Selezione 5 eccellenze',
+            price: 39.90,
+            emoji: '🎁',
+            image: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cannoli_siciliani.jpg?width=600'
+        };
+
+        const DEFAULT_STATE = {
+            category: 'Tutti',
+            zone: 'Oelde',
+            payment: 'Contanti alla consegna',
+            notes: '',
+            cart: {},
+            orders: [
+                { id: 'SB-1001', city: 'Oelde', total: 42.80, status: 'In picking', items: '1× Pecorino DOP (600 g), 1× Salsiccia (1 kg)' },
+                { id: 'SB-1002', city: 'Osnabrück', total: 27.90, status: 'Nuovo', items: '1× Cannoli Kit (8 pz), 1× Pesto Trapanese' }
+            ]
+        };
+
+        let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                state = {
+                    ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+                    ...parsed,
+                    cart: parsed && typeof parsed.cart === 'object' && parsed.cart !== null ? parsed.cart : {},
+                    orders: Array.isArray(parsed?.orders) && parsed.orders.length ? parsed.orders : JSON.parse(JSON.stringify(DEFAULT_STATE.orders))
+                };
+            } catch (e) {
+                console.warn('Storage error:', e);
+                state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Storage save error:', e);
+            }
+        }
+
+        function formatEUR(val) {
+            return Number(val || 0).toFixed(2).replace('.', ',') + ' €';
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
+        }
+
+        function toggleMobileSidebar() {
+            const panel = document.getElementById('sidebar-panel');
+            panel.classList.toggle('hidden');
+        }
+
+        function renderCategories() {
+            const nav = document.getElementById('category-nav');
+            nav.innerHTML = CATEGORIES.map(cat => {
+                const active = state.category === cat.id;
+                return `
+                    <button
+                        onclick="selectCategory('${cat.id}')"
+                        class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-colors ${active ? 'bg-[#1C1917] text-amber-300 shadow-xs' : 'text-stone-700 hover:bg-stone-100'}"
+                    >
+                        <span class="flex items-center gap-2.5">
+                            <span>${cat.icon}</span>
+                            <span>${cat.label}</span>
+                        </span>
+                        <span class="text-[10px] opacity-60">›</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            state.category = catId;
+            const cat = CATEGORIES.find(c => c.id === catId);
+            document.getElementById('catalog-heading').textContent = cat ? cat.label : catId;
+            renderCategories();
+            renderProducts();
+            saveState();
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar-panel').classList.add('hidden');
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            selectCategory('Tutti');
+        }
+
+        function handleSearchInput() {
+            const val = document.getElementById('search-input').value;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', !val.trim());
+            renderProducts();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderProducts();
+        }
+
+        function renderZones() {
+            const grid = document.getElementById('zones-grid');
+            grid.innerHTML = ZONES.map(z => {
+                const selected = state.zone === z.name;
+                return `
+                    <button
+                        onclick="selectZone('${z.name}')"
+                        class="text-left p-3.5 rounded-2xl border transition-all ${selected ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-[#FAF6F0] text-stone-800 border-stone-200 hover:border-amber-500'}"
+                    >
+                        <div class="text-sm font-extrabold flex items-center justify-between">
+                            <span>📍 ${z.name}</span>
+                            ${selected ? '<span class="text-amber-300 text-xs">Attiva</span>' : ''}
+                        </div>
+                        <div class="text-[11px] mt-1 ${selected ? 'text-stone-300' : 'text-stone-500'}">${z.tag}</div>
+                    </button>
+                `;
+            }).join('');
+            document.getElementById('header-zone-label').textContent = state.zone === 'Tutta la Germania' ? 'Tutta la DE' : `${state.zone} & DE`;
+            document.getElementById('cart-city').value = state.zone;
+        }
+
+        function selectZone(city) {
+            state.zone = city;
+            saveState();
+            renderZones();
+            showToast(`Zona impostata: ${city}`);
+        }
+
+        function getBadgeStyle(badge) {
+            if (badge === 'DOP') return 'bg-amber-100 text-amber-900 border-amber-300';
+            if (badge === 'Fresco') return 'bg-emerald-100 text-emerald-900 border-emerald-300';
+            return 'bg-red-100 text-red-900 border-red-300';
+        }
+
+        function renderProducts() {
+            const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
+            const sort = document.getElementById('sort-select').value;
+            const grid = document.getElementById('products-grid');
+
+            let list = PRODUCTS.filter(p => {
+                const matchCat = state.category === 'Tutti' || p.category === state.category;
+                const matchQ = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.category.toLowerCase().includes(q) ||
+                    p.desc.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            if (sort === 'price-asc') list.sort((a, b) => a.formats[0].price - b.formats[0].price);
+            if (sort === 'price-desc') list.sort((a, b) => b.formats[0].price - a.formats[0].price);
+            if (sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name, 'it'));
+
+            document.getElementById('catalog-count').textContent = `${list.length} ${list.length === 1 ? 'prodotto' : 'prodotti'}`;
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full rounded-2xl bg-white border border-stone-200 p-10 text-center text-stone-600 text-sm">Nessun prodotto trovato. Prova a cambiare categoria o a pulire la ricerca.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const baseFormat = p.formats[0];
+                const key = `${p.id}-${baseFormat.label}`;
+                const inCart = state.cart[key]?.qty || 0;
+                const safeName = p.name.replace(/'/g, "\\'");
+                const safeImg = (p.image || '').replace(/'/g, "\\'");
+                return `
+                    <article class="editorial-card rounded-2xl p-4 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <button onclick="openProductModal(${p.id})" class="relative w-full h-36 rounded-xl bg-[#FAF6F0] border border-stone-200/70 flex items-center justify-center overflow-hidden hover:bg-amber-50/70 transition-colors">
+                                ${p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.remove(); this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover"><span class="hidden text-5xl">${p.emoji}</span>` : `<span class="text-5xl">${p.emoji}</span>`}
+                                ${p.badge ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full border text-[10px] font-extrabold shadow-xs ${getBadgeStyle(p.badge)}">${p.badge}</span>` : ''}
+                            </button>
+                            <div>
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-stone-400">${p.category}</div>
+                                <button onclick="openProductModal(${p.id})" class="text-left font-serif text-lg font-bold text-[#1C1917] hover:text-crimsonSicily transition-colors leading-snug mt-0.5">
+                                    ${p.name}
+                                </button>
+                                <p class="text-xs text-stone-500 mt-1 line-clamp-2">${p.desc}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 pt-3 border-t border-stone-100">
+                            <div>
+                                <div class="text-[10px] text-stone-400 font-semibold">${baseFormat.label}</div>
+                                <div class="text-base font-extrabold text-[#1C1917]">${formatEUR(baseFormat.price)}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openProductModal(${p.id})" class="px-2.5 py-2 rounded-lg border border-stone-300 text-stone-700 hover:bg-stone-100 text-xs font-bold">
+                                    Formati
+                                </button>
+                                <button onclick="addItemToCart('${key}', ${p.id}, '${safeName}', '${baseFormat.label}', ${baseFormat.price}, '${p.emoji}', '${safeImg}')" class="px-3.5 py-2 rounded-lg bg-[#1C1917] hover:bg-stone-800 text-amber-300 text-xs font-extrabold transition-colors">
+                                    ${inCart ? `+ (${inCart})` : '+ Carrello'}
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function addItemToCart(key, productId, name, format, price, emoji, image = '') {
+            if (!state.cart[key]) {
+                state.cart[key] = { key, productId, name, format, price, emoji, image, qty: 0 };
+            }
+            state.cart[key].qty += 1;
+            saveState();
+            renderProducts();
+            renderCart();
+            showToast(`Aggiunto: ${name} (${format})`);
+        }
+
+        function addTastingBox() {
+            addItemToCart(
+                TASTING_BOX.key,
+                TASTING_BOX.productId,
+                TASTING_BOX.name,
+                TASTING_BOX.format,
+                TASTING_BOX.price,
+                TASTING_BOX.emoji,
+                TASTING_BOX.image
+            );
+        }
+
+        function changeCartQty(key, delta) {
+            if (!state.cart[key]) return;
+            const next = state.cart[key].qty + delta;
+            if (next <= 0) delete state.cart[key];
+            else state.cart[key].qty = next;
+            saveState();
+            renderProducts();
+            renderCart();
+        }
+
+        function openProductModal(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p) return;
+            let selectedFormat = p.formats[0];
+
+            const modalEmojiEl = document.getElementById('modal-emoji');
+            modalEmojiEl.innerHTML = p.image
+                ? `<img src="${p.image}" alt="${p.name}" onerror="this.parentElement.textContent='${p.emoji}';" class="w-full h-full object-cover">`
+                : p.emoji;
+            document.getElementById('modal-category').textContent = p.category;
+            document.getElementById('modal-name').textContent = p.name;
+            document.getElementById('modal-desc').textContent = p.desc;
+
+            const formatsEl = document.getElementById('modal-formats');
+            const priceEl = document.getElementById('modal-price');
+
+            function paintFormats() {
+                priceEl.textContent = formatEUR(selectedFormat.price);
+                formatsEl.innerHTML = p.formats.map((f, idx) => {
+                    const active = f.label === selectedFormat.label;
+                    return `
+                        <button onclick="pickModalFormat(${p.id}, ${idx})" class="p-3 rounded-xl border text-left transition-colors ${active ? 'bg-[#1C1917] text-white border-[#1C1917]' : 'bg-[#FAF6F0] text-stone-800 border-stone-200 hover:border-amber-500'}">
+                            <div class="text-xs font-extrabold">${f.label}</div>
+                            <div class="text-xs ${active ? 'text-amber-300' : 'text-stone-500'} font-bold mt-0.5">${formatEUR(f.price)}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            window.pickModalFormat = (pid, idx) => {
+                const prod = PRODUCTS.find(x => x.id === pid);
+                if (!prod) return;
+                selectedFormat = prod.formats[idx];
+                paintFormats();
+            };
+
+            paintFormats();
+
+            document.getElementById('modal-add-btn').onclick = () => {
+                addItemToCart(`${p.id}-${selectedFormat.label}`, p.id, p.name, selectedFormat.label, selectedFormat.price, p.emoji, p.image || '');
+                closeProductModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function computeCart() {
+            const items = Object.values(state.cart);
+            const count = items.reduce((s, i) => s + i.qty, 0);
+            const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+            const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FEE;
+            return { items, count, subtotal, shipping, total: subtotal + shipping };
+        }
+
+        function renderCart() {
+            const { items, count, subtotal, shipping, total } = computeCart();
+
+            document.getElementById('header-cart-count').textContent = count;
+            document.getElementById('cart-count-mobile').textContent = count;
+            document.getElementById('header-cart-total').textContent = formatEUR(total);
+
+            const listEl = document.getElementById('cart-items-list');
+            if (!items.length) {
+                listEl.innerHTML = `<div class="py-16 text-center text-stone-400 text-sm">Il carrello è vuoto.<br>Aggiungi formaggi, salumi o la Box Degustazione.</div>`;
+            } else {
+                listEl.innerHTML = items.map(i => `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF6F0] border border-stone-200">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 flex items-center justify-center overflow-hidden shrink-0 text-2xl">
+                                ${i.image ? `<img src="${i.image}" alt="${i.name}" onerror="this.remove(); this.parentElement.textContent='${i.emoji}';" class="w-full h-full object-cover">` : i.emoji}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-extrabold text-[#1C1917] truncate">${i.name}</div>
+                                <div class="text-[11px] text-stone-500">${i.format} • ${formatEUR(i.price * i.qty)}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="changeCartQty('${i.key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-stone-300 text-stone-800 font-bold text-xs">-</button>
+                            <span class="w-6 text-center text-xs font-extrabold">${i.qty}</span>
+                            <button onclick="changeCartQty('${i.key}', 1)" class="w-7 h-7 rounded-lg bg-[#1C1917] text-amber-300 font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_MIN) * 100));
+            document.getElementById('delivery-progress-bar').style.width = pct + '%';
+            document.getElementById('delivery-progress-pct').textContent = pct + '%';
+            document.getElementById('delivery-progress-text').textContent = subtotal >= FREE_SHIPPING_MIN
+                ? '🎉 Consegna gratuita sbloccata!'
+                : `Mancano ${formatEUR(Math.max(0, FREE_SHIPPING_MIN - subtotal))} alla consegna gratis`;
+
+            document.getElementById('cart-subtotal').textContent = formatEUR(subtotal);
+            document.getElementById('cart-shipping').textContent = shipping === 0 ? 'GRATIS' : formatEUR(shipping);
+            document.getElementById('cart-total').textContent = formatEUR(total);
+            document.getElementById('btn-send-whatsapp').disabled = count === 0;
+        }
+
+        function saveCheckoutPrefs() {
+            state.zone = document.getElementById('cart-city').value.trim() || 'Oelde';
+            state.payment = document.getElementById('cart-payment').value;
+            state.notes = document.getElementById('cart-notes').value;
+            document.getElementById('header-zone-label').textContent = state.zone;
+            saveState();
+        }
+
+        function openCart() {
+            document.getElementById('cart-city').value = state.zone;
+            document.getElementById('cart-payment').value = state.payment;
+            document.getElementById('cart-notes').value = state.notes;
+            document.getElementById('cart-drawer').classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-drawer').classList.add('hidden');
+        }
+
+        function dispatchWhatsAppOrder() {
+            const { items, subtotal, shipping, total } = computeCart();
+            if (!items.length) return;
+
+            const city = document.getElementById('cart-city').value.trim() || state.zone;
+            const payment = document.getElementById('cart-payment').value;
+            const notes = document.getElementById('cart-notes').value.trim();
+
+            const orderId = 'SB-' + Math.floor(1050 + Math.random() * 8900);
+            state.orders.unshift({
+                id: orderId,
+                city,
+                total,
+                status: 'Nuovo',
+                items: items.map(i => `${i.qty}× ${i.name} (${i.format})`).join(', ')
+            });
+            saveState();
+
+            const lines = [
+                `Buongiorno Market Italiano Sicilia Bedda! 🍋 (${orderId})`,
+                `📍 Città / Zona: ${city}`,
+                `💳 Pagamento: ${payment}`,
+                '',
+                ...items.map(i => `• ${i.qty}× ${i.name} [${i.format}] — ${formatEUR(i.price * i.qty)}`),
+                '',
+                `Subtotale: ${formatEUR(subtotal)}`,
+                `Consegna: ${shipping === 0 ? 'GRATIS' : formatEUR(shipping)}`,
+                `*Totale: ${formatEUR(total)}*`,
+                notes ? `Note/Indirizzo: ${notes}` : null
+            ].filter(Boolean);
+
+            const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast(`Ordine ${orderId} pronto su WhatsApp`);
+        }
+
+        function openOperatorModal() {
+            renderOperatorOrders();
+            document.getElementById('operator-modal').classList.remove('hidden');
+        }
+
+        function requestOperatorAccess() {
+            if (operatorUnlocked) {
+                openOperatorModal();
+                return;
+            }
+            document.getElementById('operator-pin-input').value = '';
+            document.getElementById('operator-pin-error').classList.add('hidden');
+            document.getElementById('operator-pin-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('operator-pin-input').focus(), 40);
+        }
+
+        function closeOperatorPinModal() {
+            document.getElementById('operator-pin-modal').classList.add('hidden');
+        }
+
+        function verifyOperatorPin() {
+            const val = (document.getElementById('operator-pin-input').value || '').trim();
+            if (val === OPERATOR_PIN) {
+                operatorUnlocked = true;
+                closeOperatorPinModal();
+                openOperatorModal();
+                showToast('Pannello operatore sbloccato');
+            } else {
+                document.getElementById('operator-pin-error').classList.remove('hidden');
+            }
+        }
+
+        function lockOperator() {
+            operatorUnlocked = false;
+            closeOperatorModal();
+            showToast('Pannello operatore bloccato');
+        }
+
+        function closeOperatorModal() {
+            document.getElementById('operator-modal').classList.add('hidden');
+        }
+
+        function cycleOrderStatus(orderId) {
+            const steps = ['Nuovo', 'In picking', 'In consegna', 'Completato'];
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            const idx = steps.indexOf(ord.status);
+            ord.status = steps[(idx + 1) % steps.length];
+            saveState();
+            renderOperatorOrders();
+        }
+
+        function renderOperatorOrders() {
+            const wrap = document.getElementById('operator-orders-list');
+            wrap.innerHTML = state.orders.map(o => `
+                <div class="p-4 rounded-2xl bg-[#FAF6F0] border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-[#1C1917]">${o.id}</span>
+                            <span class="text-xs font-semibold text-stone-500">• ${o.city}</span>
+                            <span class="text-xs font-extrabold text-emeraldSicily">• ${formatEUR(o.total)}</span>
+                        </div>
+                        <div class="text-xs text-stone-600">${o.items}</div>
+                    </div>
+                    <button onclick="cycleOrderStatus('${o.id}')" class="px-3.5 py-2 rounded-xl bg-[#1C1917] hover:bg-stone-800 text-amber-300 text-xs font-extrabold shrink-0 transition-colors">
+                        Stato: ${o.status} ↻
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            const activeCat = CATEGORIES.find(c => c.id === state.category);
+            document.getElementById('catalog-heading').textContent = activeCat ? activeCat.label : 'Tutti i prodotti';
+            renderCategories();
+            renderZones();
+            renderProducts();
+            renderCart();
+            if (window.location.hash === '#operatore') {
+                requestOperatorAccess();
+            }
+        });
+    </script>
+</body>
+</html>
